@@ -427,7 +427,7 @@ private theorem coe_prod_fractionalIdeal : ∀ (n : ℕ) (I : Fin n → Fraction
   | zero => intro I; simp
   | succ n ih =>
     intro I
-    rw [Fin.prod_univ_succ, Fin.prod_univ_succ, FractionalIdeal.coe_mul, ih]
+    rw [Fin.prod_univ_succ, Fin.prod_univ_succ, FractionalIdeal.coeToSubmodule_mul, ih]
 
 variable (V : Submodule K (ι → K)) {k : ℕ} {y : Fin k → (ι → K)}
   {𝔞 : Fin k → FractionalIdeal (𝓞 K)⁰ K} {p : Set.powersetCard ι k → 𝓞 K}
@@ -484,8 +484,9 @@ theorem Submodule.prod_mul_plucker_le_one
     | smul r u _ hu =>
       rw [smul_eq_mul, map_mul, ← mul_assoc, mul_comm ((∏ i, a i)) _, mul_assoc]
       exact Submodule.smul_mem _ r hu
-  rw [← FractionalIdeal.coe_le_coe, FractionalIdeal.coe_mul, coe_prod_fractionalIdeal,
-    FractionalIdeal.coe_one]
+  rw [← FractionalIdeal.coeToSubmodule_le_coeToSubmodule, FractionalIdeal.coeToSubmodule_mul,
+    coe_prod_fractionalIdeal,
+    FractionalIdeal.coeToSubmodule_one]
   exact Submodule.mul_le.2 fun x hx z hz ↦ hQle hx z hz
 
 omit [Fintype ι] [LinearOrder ι] [NumberField K] in

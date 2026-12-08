@@ -425,7 +425,7 @@ example : ZLattice.covolume (approxLattice {Rat.finitePlace (⟨2, Nat.prime_two
         exact (v.floorValue_pos (3 / 2)).ne hx
       have hle := v.floorValue_le (r := 3 / 2) (by norm_num)
       rw [← hx] at hle ⊢
-      rw [hv, padicNorm.eq_zpow_of_nonzero hx0] at hle ⊢
+      rw [hv, padicNorm.eq_zpow_of_ne_zero hx0] at hle ⊢
       push_cast at hle ⊢
       by_contra hcon
       push Not at hcon

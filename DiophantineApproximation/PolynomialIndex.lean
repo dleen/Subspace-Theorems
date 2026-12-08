@@ -320,7 +320,7 @@ theorem index_of_unique [Unique σ] (a : R) {P : MvPolynomial σ R} (hP : P ≠ 
   refine le_antisymm ?_ (le_index _ fun μ hμ ↦ ?_)
   · have hne : eval (fun _ ↦ a) (hasseDeriv (Finsupp.single (default : σ) m) P) ≠ 0 := by
       rw [hkey m, hmdef]
-      exact Polynomial.trailingCoeff_nonzero_iff_nonzero.mpr htp
+      exact Polynomial.trailingCoeff_ne_zero.mpr htp
     have := index_le (fun _ ↦ (1 : ℝ)) hne
     rwa [hweight m, ENNReal.ofReal_natCast] at this
   · obtain ⟨k, rfl⟩ : ∃ k, μ = Finsupp.single (default : σ) k :=

@@ -220,7 +220,7 @@ private theorem exists_solve {m : ℕ} (L : Fin m → E →ₗ[K] K) {x y : Fin 
     ∃ γ : Fin m → K, ∀ i, L i x₀ = ∑ j, γ j * L i (y j) := by
   classical
   set M : Matrix (Fin m) (Fin m) K := Matrix.of fun i j ↦ L i (x j)
-  have hM : IsUnit M := Matrix.linearIndependent_rows_iff_isUnit.1 hL
+  have hM : IsUnit M := Matrix.linearIndependent_row_iff_isUnit.1 hL
   obtain ⟨c, hc⟩ := Matrix.mulVec_surjective_iff_isUnit.2 hM fun i ↦ L i x₀
   have hu : ∑ j, c j • x j ∈ Submodule.span K (Set.range y) :=
     Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ (hxy j)

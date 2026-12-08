@@ -318,7 +318,7 @@ theorem complexPart_apply (w : {w : InfinitePlace K // IsComplex w}) (x : mixedP
 open scoped Classical in
 /-- **The convex body of Layer 5.3**: the product over the infinite places of the unit balls of
 the ℓ² norms of the local coordinates. -/
-@[expose] def mixedBall : Set (mixedPi K κ) :=
+@[expose] noncomputable def mixedBall : Set (mixedPi K κ) :=
   (⋂ w : {w : InfinitePlace K // IsReal w}, realPart K κ w ⁻¹' Metric.closedBall 0 1) ∩
     ⋂ w : {w : InfinitePlace K // IsComplex w}, complexPart K κ w ⁻¹' Metric.closedBall 0 1
 

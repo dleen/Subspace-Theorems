@@ -443,7 +443,8 @@ theorem exists_forall_mem_interval_approxSpan_le (R : SubspaceRoth.{u} K)
   set P := hpoolfin.toFinset with hP
   have hpoolcard : #P ≤ parametricGridCount N d p ε A := by
     rw [hP, ← Set.ncard_eq_toFinset_card pool hpoolfin]
-    refine (Set.ncard_le_ncard (fun g hg ↦ hg.1) (finite_minimaGridSet w₀ a k p m)).trans ?_
+    refine (Set.ncard_le_ncard (s := pool) (fun g hg ↦ hg.1)
+      (finite_minimaGridSet w₀ a k p m)).trans ?_
     exact ncard_minimaGridSet_le w₀ a k p m
   -- every grid system has absolute weight at most `A'`
   have hAW' : ∀ g ∈ pool, approxAbsWeight Sfin (gridExponent cT γ g) ≤ A' :=

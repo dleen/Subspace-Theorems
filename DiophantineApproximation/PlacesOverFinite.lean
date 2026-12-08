@@ -9,7 +9,8 @@ public import DiophantineApproximation.Nonarchimedean
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 
 -- Used only inside proofs.
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
 # The absolute values of a number field lying over a finite place

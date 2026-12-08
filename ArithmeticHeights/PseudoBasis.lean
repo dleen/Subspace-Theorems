@@ -76,7 +76,7 @@ theorem FractionalIdeal.exists_dual_finset (I : FractionalIdeal A⁰ K) (hI : I 
   have h1 : (1 : K) ∈ (I * I⁻¹ : FractionalIdeal A⁰ K) := by
     rw [mul_inv_cancel₀ hI]
     exact (FractionalIdeal.mem_one_iff _).2 ⟨1, by simp⟩
-  rw [← FractionalIdeal.mem_coe, FractionalIdeal.coe_mul,
+  rw [← FractionalIdeal.mem_coeToSubmodule, FractionalIdeal.coeToSubmodule_mul,
     Submodule.mul_eq_span_mul_set, Submodule.mem_span_set] at h1
   obtain ⟨c, hc, hsum⟩ := h1
   have hmem : ∀ x ∈ c.support, ∃ p q : K, p ∈ I ∧ q ∈ I⁻¹ ∧ p * q = x := by
@@ -302,8 +302,8 @@ private theorem mem_spanSingleton_mul' {b : K} (hb : b ≠ 0) (I : FractionalIde
     have h2 : b⁻¹ * z ∈ FractionalIdeal.spanSingleton A⁰ b⁻¹ *
         (FractionalIdeal.spanSingleton A⁰ b * I) :=
       FractionalIdeal.mul_mem_mul (FractionalIdeal.mem_spanSingleton_self _ _) h
-    rwa [← mul_assoc, FractionalIdeal.spanSingleton_mul_spanSingleton, inv_mul_cancel₀ hb,
-      FractionalIdeal.spanSingleton_one, one_mul] at h2
+    rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ hb,
+      map_one, one_mul] at h2
   · intro h
     have h2 := FractionalIdeal.mul_mem_mul (FractionalIdeal.mem_spanSingleton_self A⁰ b) h
     rwa [mul_inv_cancel_left₀ hb] at h2

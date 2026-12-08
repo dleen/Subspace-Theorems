@@ -198,7 +198,7 @@ open scoped Classical in
 open scoped Classical in
 /-- **The convex body of Layer 5.4**: the product over the infinite places of the sup-norm unit
 balls of the local coordinates, scaled to make each factor of volume one. -/
-@[expose] def mixedCube : Set (mixedPi K κ) :=
+@[expose] noncomputable def mixedCube : Set (mixedPi K κ) :=
   (⋂ (w : {w : InfinitePlace K // IsReal w}) (j : κ),
       realCoord K κ w j ⁻¹' Metric.closedBall 0 (ballRadius 1)) ∩
     ⋂ (w : {w : InfinitePlace K // IsComplex w}) (j : κ),

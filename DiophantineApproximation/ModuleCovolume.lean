@@ -253,7 +253,7 @@ theorem exists_basis_mixedImage_of_pseudoBasis [DecidableEq ι] (Λ : Submodule 
   have hdetT : LinearMap.det T = Algebra.norm ℝ (mixedEmbedding K (Matrix.of y).det) := by
     rw [hT, LinearMap.det_restrictScalars, LinearMap.det_toLin', hdetA]
   have hdetY : (Matrix.of y).det ≠ 0 :=
-    ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_rows_iff_isUnit.1 hy)).ne_zero
+    ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_row_iff_isUnit.1 hy)).ne_zero
   have habs : |LinearMap.det T| = |Algebra.norm ℚ (Matrix.of y).det| := by
     rw [hdetT, mixedEmbedding.abs_algebraNorm_mixedEmbedding]
   have hdet0 : LinearMap.det T ≠ 0 := by
@@ -429,7 +429,7 @@ theorem covolume_mixedImage [DecidableEq ι] (Λ : Submodule (𝓞 K) (ι → K)
     rw [not_nonempty_iff] at h
     exact hgne i (funext fun k ↦ (IsEmpty.false k).elim)
   have hdetY : (Matrix.of y).det ≠ 0 :=
-    ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_rows_iff_isUnit.1 hy)).ne_zero
+    ((Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_row_iff_isUnit.1 hy)).ne_zero
   have hB : ∀ v : FinitePlace K, B v = v (Matrix.of y).det * ∏ i, ⨆ k, v (g i k : K) := by
     intro v
     obtain ⟨hdle, x', hx', hx'v⟩ := det_le_and_exists Λ y J hchar g hg hgne' v

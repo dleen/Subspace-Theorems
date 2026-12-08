@@ -150,11 +150,16 @@ theorem AbsoluteValue.isInfinitePlace_of_realRingHom {F : Type*} [Field F]
       refine ⟨e.toRingHom, fun x => ?_⟩
       change ‖e x‖ = ‖x‖
       rw [← hN (e x), AlgEquiv.symm_apply_apply]
-  refine ⟨ψ.comp ((UniformSpace.Completion.coeRingHom).comp (WithAbs.equiv w).symm.toRingHom), ?_⟩
+  let j : WithAbs w →+* w.Completion :=
+    { toFun := fun x => (x : w.Completion)
+      map_zero' := AbsoluteValue.Completion.coe_zero
+      map_one' := AbsoluteValue.Completion.coe_one
+      map_add' := AbsoluteValue.Completion.coe_add
+      map_mul' := AbsoluteValue.Completion.coe_mul }
+  refine ⟨ψ.comp (j.comp (WithAbs.equiv w).symm.toRingHom), ?_⟩
   refine AbsoluteValue.ext fun x => ?_
   rw [place_apply, RingHom.comp_apply, hψ]
-  change ‖((WithAbs.toAbs w x : WithAbs w) : w.Completion)‖ = w x
-  rw [UniformSpace.Completion.norm_coe, WithAbs.norm_eq_apply_ofAbs]
+  exact AbsoluteValue.Completion.norm_coe _
 
 open NumberField.InfinitePlace in
 /-- An isometric copy of `ℝ` inside the completion of `F` at an absolute value lying over an
@@ -164,16 +169,14 @@ theorem NumberField.exists_realRingHom_completion_of_liesOver
     (v : NumberField.InfinitePlace K) (w : AbsoluteValue F ℝ) [w.LiesOver v.1] :
     ∃ ι : ℝ →+* w.Completion, ∀ r : ℝ, ‖ι r‖ = ‖r‖ := by
   let g : (v.1).Completion →+* w.Completion :=
-    UniformSpace.Completion.mapRingHom (WithAbs.map v.1 w (algebraMap K F))
-      (WithAbs.isometry_map v.1 w).continuous
+    AbsoluteValue.Completion.map v.1 w
   have hg : ∀ y : (v.1).Completion, ‖g y‖ = ‖y‖ :=
     (AddMonoidHomClass.isometry_iff_norm g).mp
-      (UniformSpace.Completion.isometry_mapRingHom (WithAbs.isometry_map v.1 w))
+      (AbsoluteValue.Completion.isometry_map v.1 w)
   have hq : ∀ y : NumberField.InfinitePlace.Completion v,
-      ‖(NumberField.InfinitePlace.Completion.equiv v) y‖ = ‖y‖ := fun y =>
-    NumberField.InfinitePlace.Completion.norm_toCompletion v y
+      ‖(RingEquiv.refl v.1.Completion) y‖ = ‖y‖ := fun _ => rfl
   rcases v.isReal_or_isComplex with hv | hv
-  · refine ⟨g.comp ((NumberField.InfinitePlace.Completion.equiv v).toRingHom.comp
+  · refine ⟨g.comp ((RingEquiv.refl v.1.Completion).toRingHom.comp
       (NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv).symm.toRingHom),
       fun r => ?_⟩
     have hemb : ∀ y : NumberField.InfinitePlace.Completion v,
@@ -184,10 +187,10 @@ theorem NumberField.exists_realRingHom_completion_of_liesOver
       rw [← hemb ((NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv).symm r),
         ← NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal_apply hv,
         RingEquiv.apply_symm_apply]
-    change ‖g ((NumberField.InfinitePlace.Completion.equiv v)
+    change ‖g ((RingEquiv.refl v.1.Completion)
       ((NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv).symm r))‖ = ‖r‖
     rw [hg, hq, hr]
-  · refine ⟨g.comp ((NumberField.InfinitePlace.Completion.equiv v).toRingHom.comp
+  · refine ⟨g.comp ((RingEquiv.refl v.1.Completion).toRingHom.comp
       ((NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex hv).symm.toRingHom.comp
         Complex.ofRealHom)), fun r => ?_⟩
     have hemb : ∀ y : NumberField.InfinitePlace.Completion v,
@@ -200,7 +203,7 @@ theorem NumberField.exists_realRingHom_completion_of_liesOver
           (r : ℂ)),
         ← NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex_apply hv,
         RingEquiv.apply_symm_apply, Complex.norm_real]
-    change ‖g ((NumberField.InfinitePlace.Completion.equiv v)
+    change ‖g ((RingEquiv.refl v.1.Completion)
       ((NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex hv).symm
         (Complex.ofRealHom r)))‖ = ‖r‖
     rw [hg, hq]

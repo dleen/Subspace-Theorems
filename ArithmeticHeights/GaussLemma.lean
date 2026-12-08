@@ -580,7 +580,7 @@ example : (⨆ n : ℕ, AbsoluteValue.abs ((((X : ℝ[X]) + 1) ^ 2).coeff n)) = 
   refine le_antisymm (Real.iSup_le (fun n ↦ ?_) zero_le_two)
     (le_ciSup_of_le (Finsupp.bddAbove_range_apply _ _) 1 (by simp [hexp, coeff_one]))
   match n with
-  | 0 => simp [hexp, coeff_one]
+  | 0 => simp [hexp]
   | 1 => simp [hexp, coeff_one]
   | 2 => simp [hexp, coeff_one]
   | (k + 3) => simp [hexp, coeff_one]

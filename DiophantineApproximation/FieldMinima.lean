@@ -451,7 +451,10 @@ private theorem exists_mem_smul_successiveMinimum (Λ : Submodule (𝓞 K) (ι �
   have hm : 0 < m := successiveMinimum_pos Λ hB₀ hB₁ hB₂ hB₃ hi
   have h₀ : B ∈ 𝓝 (0 : ι → mixedSpace K) := hB₀.mem_nhds_zero_of_symmetric hB₁ hB₂
   have hbal : Balanced ℝ B := (balanced_iff_neg_mem hB₀).2 fun x hx ↦ hB₁ x hx
-  have hne := exists_mem_admissible Λ hB₀ hB₁ hB₂ hB₃ hi
+  have hne : {t : ℝ | 0 < t ∧ ∃ x : Fin (i + 1) → ι → K,
+      (∀ k, x k ∈ Λ ∧ (fun j ↦ mixedEmbedding K (x k j)) ∈ t • B) ∧
+        LinearIndependent K x}.Nonempty :=
+    exists_mem_admissible Λ hB₀ hB₁ hB₂ hB₃ hi
   set T := m + 1
   have hmono : ∀ {t : ℝ}, 0 < t → t ≤ T → t • B ⊆ T • B := fun ht htT ↦
     hbal.smul_mono (by rw [Real.norm_of_nonneg ht.le, Real.norm_of_nonneg (by linarith)]; exact htT)

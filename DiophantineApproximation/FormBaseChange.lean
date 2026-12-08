@@ -137,7 +137,7 @@ theorem sum_smul_eq_zero_iff (L : ι → Dual F (ι → F)) (c : ι → F) :
 invertible.** -/
 theorem linearIndependent_iff_isUnit_coeffMatrix (L : ι → Dual F (ι → F)) :
     LinearIndependent F L ↔ IsUnit (coeffMatrix L) := by
-  rw [← Matrix.linearIndependent_rows_iff_isUnit, Fintype.linearIndependent_iff,
+  rw [← Matrix.linearIndependent_row_iff_isUnit, Fintype.linearIndependent_iff,
     Fintype.linearIndependent_iff]
   exact forall_congr' fun c ↦ imp_congr_left (sum_smul_eq_zero_iff L c)
 

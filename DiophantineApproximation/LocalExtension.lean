@@ -244,6 +244,7 @@ theorem sum_mult (v : InfinitePlace K) :
   rw [hset, ← sum_inertiaDeg_eq_finrank K F v, Finset.mul_sum]
   refine Finset.sum_congr rfl fun w hw => ?_
   have : w.LiesOver v := by rw [Set.mem_toFinset] at hw; exact hw
+  let := AbsoluteValue.Completion.algebraOfLiesOver v.1 w.1
   rw [inertiaDeg_eq_finrank, mult_mul_finrank]
 
 /-- **The local extension formula at the infinite places, in product form.** -/

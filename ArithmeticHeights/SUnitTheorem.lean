@@ -5,6 +5,8 @@ Authors: Ralf Stephan
 -/
 module
 
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+
 public import ArithmeticHeights.SUnit
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.NumberTheory.NumberField.ClassNumber

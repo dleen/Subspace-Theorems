@@ -13,16 +13,12 @@ package "SubspaceTheorems" where
     ⟨`relaxedAutoImplicit, false⟩
   ]
 
--- Mathlib's `rev` always stays on "master", as in Tau Ceti; `lake-manifest.json` alone carries the
--- exact commit builds use, and pin bumps are forward-only.
+-- Pin Mathlib to the same release as the Lean toolchain.
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "master"
+  "https://github.com/leanprover-community/mathlib4" @ "v4.36.0"
 
--- `leanprover/comparator`, pinned to the tag of this project's toolchain. It provides the
--- `comparator` executable and, transitively, `lean4export`; `lake build comparator lean4export`
--- builds both, and the `test` driver below runs them. See `COMPARATOR.md`.
-require comparator from git
-  "https://github.com/leanprover/comparator" @ "v4.35.0-rc3"
+-- Comparator is optional for the mathematical targets. The test driver below accepts
+-- externally supplied comparator and lean4export binaries through its environment variables.
 
 -- The libraries: the sorry-free mathematics, held to Tau Ceti's rules so that a finished file
 -- moves into `TauCeti/NumberTheory/` unchanged. `globs` is authoritative for what gets built;
@@ -329,10 +325,10 @@ script test (args) do
   let landrun? ← findBinary "COMPARATOR_LANDRUN" "landrun" #[]
 
   let some comparator := comparator?
-    | IO.eprintln "lake test: `comparator` not found. Run `lake build comparator lean4export`."
+    | IO.eprintln "lake test: set COMPARATOR_BIN and COMPARATOR_LEAN4EXPORT to compatible binaries."
       return 1
   let some lean4export := lean4export?
-    | IO.eprintln "lake test: `lean4export` not found. Run `lake build comparator lean4export`."
+    | IO.eprintln "lake test: set COMPARATOR_LEAN4EXPORT to a compatible lean4export binary."
       return 1
   let some landrun := landrun?
     | IO.eprintln "lake test: `landrun` not found; comparator sandboxes every build with it."

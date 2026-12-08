@@ -312,7 +312,7 @@ theorem min_one_padicNorm (p : Nat.Primes) (β : ℚ) :
       exact p.2.ne_one this
     have h1 : padicNorm (p : ℕ) ((β.num : ℚ)) = 1 := (padicNorm.int_eq_one_iff _).mpr hnum
     have h2 : (0 : ℚ) < padicNorm (p : ℕ) ((β.den : ℚ)) :=
-      lt_of_le_of_ne (padicNorm.nonneg _) (Ne.symm (padicNorm.nonzero hden0))
+      lt_of_le_of_ne (padicNorm.nonneg _) (Ne.symm (padicNorm.ne_zero hden0))
     have h3 : padicNorm (p : ℕ) ((β.den : ℚ)) ≤ 1 := padicNorm.of_nat _
     conv_lhs => rw [hβ]
     rw [padicNorm.div, h1]
@@ -337,7 +337,7 @@ theorem max_one_padicNorm_inv (p : Nat.Primes) (β : ℚ) :
       exact p.2.ne_one this
     have h1 : padicNorm (p : ℕ) ((β.num : ℚ)) = 1 := (padicNorm.int_eq_one_iff _).mpr hnum
     have h2 : (0 : ℚ) < padicNorm (p : ℕ) ((β.den : ℚ)) :=
-      lt_of_le_of_ne (padicNorm.nonneg _) (Ne.symm (padicNorm.nonzero hden0))
+      lt_of_le_of_ne (padicNorm.nonneg _) (Ne.symm (padicNorm.ne_zero hden0))
     have h3 : padicNorm (p : ℕ) ((β.den : ℚ)) ≤ 1 := padicNorm.of_nat _
     conv_lhs => rw [hβ]
     rw [padicNorm.div, h1]

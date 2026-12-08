@@ -134,7 +134,7 @@ theorem det_pi_ne_zero [Finite ι] {l : ι → Dual K (ι → K)} (hl : LinearIn
     rw [this]
     exact hl.map' ψ hψinj
   rw [← LinearMap.det_toMatrix']
-  exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_rows_iff_isUnit.1 hrows)
+  exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_row_iff_isUnit.1 hrows)
     |>.ne_zero
 
 end LinearMap

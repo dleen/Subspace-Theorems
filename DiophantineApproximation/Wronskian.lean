@@ -472,8 +472,8 @@ example : LinearIndependent (ZMod 2) ![(1 : (ZMod 2)[X]), X ^ 2] ∧
   have hd : derivative (X ^ 2 : (ZMod 2)[X]) = 0 := by
     rw [derivative_X_pow, show ((2 : ℕ) : ZMod 2) = 0 by decide, map_zero, zero_mul]
   refine ⟨LinearIndependent.pair_iff.mpr fun s t h ↦ ⟨?_, ?_⟩, ?_, ?_⟩
-  · simpa [Polynomial.coeff_one] using congrArg (fun p ↦ Polynomial.coeff p 0) h
-  · simpa [Polynomial.coeff_one] using congrArg (fun p ↦ Polynomial.coeff p 2) h
+  · simpa [Polynomial.coeff_one] using congrArg (fun p : (ZMod 2)[X] ↦ p.coeff 0) h
+  · simpa [Polynomial.coeff_one] using congrArg (fun p : (ZMod 2)[X] ↦ p.coeff 2) h
   · rw [wronskianDet_fin_two, wronskian, hd]
     simp
   · simp only [hasseWronskianDet, hasseWronskianMatrix, Matrix.det_fin_two, Matrix.of_apply,

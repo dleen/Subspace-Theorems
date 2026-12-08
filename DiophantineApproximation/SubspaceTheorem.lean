@@ -145,7 +145,7 @@ theorem exists_finset_submodule_of_approxProd_le [Nontrivial ι]
       intro h
       have h1 : finrank K (P.submodule) = 1 := by
         rw [Projectivization.submodule_eq]
-        exact finrank_span_singleton P.rep_nonzero
+        exact finrank_span_singleton P.rep_ne_zero
       rw [h] at h1
       have htop : finrank K (⊤ : Submodule K (ι → K)) = Fintype.card ι := by
         simp [finrank_top]

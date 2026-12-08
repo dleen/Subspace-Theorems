@@ -100,7 +100,7 @@ open MeasureTheory Set Pointwise
 /-- **Weighted AM–GM in `ℝ≥0∞`**, for two terms: the `ℝ≥0∞`-valued companion of
 `NNReal.geom_mean_le_arith_mean2_weighted`, stated with real weights because the exponents of
 `ENNReal.rpow` are real. -/
-theorem ENNReal.geom_mean_le_arith_mean2_weighted {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
+theorem ENNReal.geom_mean_le_arith_mean2_weighted_real {w₁ w₂ : ℝ} (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
     (hw : w₁ + w₂ = 1) (p₁ p₂ : ENNReal) :
     p₁ ^ w₁ * p₂ ^ w₂ ≤ ENNReal.ofReal w₁ * p₁ + ENNReal.ofReal w₂ * p₂ := by
   rcases eq_or_lt_of_le hw₁ with hz | hpos₁
@@ -408,7 +408,7 @@ private theorem Real.prekopaLeindler_of_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (fun x y => by rw [hcomp]; gcongr; exact key x y)
   rw [lintegral_const_mul' _ _ hMiT, lintegral_const_mul' _ _ hNiT,
     lintegral_const_mul' _ _ hcT] at hunit
-  have hAM := ENNReal.geom_mean_le_arith_mean2_weighted ha.le hb.le hab
+  have hAM := ENNReal.geom_mean_le_arith_mean2_weighted_real ha.le hb.le hab
     (M⁻¹ * ∫⁻ x, f x) (N⁻¹ * ∫⁻ y, g y)
   rw [hcomp] at hAM
   exact (ENNReal.mul_le_mul_iff_right hc0 hcT).mp (hAM.trans hunit)

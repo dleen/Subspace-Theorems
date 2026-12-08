@@ -156,7 +156,8 @@ theorem finprod_iSup_eq_inv_absNorm {x : σ → 𝓞 K} (hx : ∃ i, x i ≠ 0) 
   have h2 : (Function.mulSupport fun v : FinitePlace K ↦
       ((absNorm v.maximalIdeal.asIdeal : ℝ) ^
         multiplicity v.maximalIdeal.asIdeal (span (Set.range x)))).Finite :=
-    FinitePlace.hasFiniteMulSupport_fun_pow_multiplicity hI (fun J ↦ ((absNorm J : ℝ)))
+    FinitePlace.hasFiniteMulSupport_fun_pow_multiplicity
+      (span (Set.range x)) (fun J ↦ ((absNorm J : ℝ)))
   refine eq_inv_of_mul_eq_one_left ?_
   have habs : ((absNorm (span (Set.range x)) : ℕ) : ℝ) = ∏ᶠ v : FinitePlace K,
       ((absNorm v.maximalIdeal.asIdeal : ℝ) ^

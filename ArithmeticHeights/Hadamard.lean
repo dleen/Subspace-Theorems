@@ -10,7 +10,7 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 -- Used only inside proofs: the lexicographic order on a sum type, the criterion for a vanishing
 -- determinant, and the definiteness of the dot product over an ordered ring.
-import Mathlib.Data.Sum.Order
+import Mathlib.Order.Sum.Order
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
