@@ -108,11 +108,11 @@ theorem subsingleton_setOf_rep_mem (hcard : Fintype.card ι = 2)
   refine hV ?_
   have hli : LinearIndependent K ![P.rep, Q.rep] := by
     rw [linearIndependent_fin2]
-    refine ⟨by simpa using Q.rep_nonzero, fun a ha ↦ hne ?_⟩
+    refine ⟨by simpa using Q.rep_ne_zero, fun a ha ↦ hne ?_⟩
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at ha
-    have hmk : Projectivization.mk K P.rep P.rep_nonzero
-        = Projectivization.mk K Q.rep Q.rep_nonzero :=
-      (mk_eq_mk_iff' K _ _ P.rep_nonzero Q.rep_nonzero).mpr ⟨a, ha⟩
+    have hmk : Projectivization.mk K P.rep P.rep_ne_zero
+        = Projectivization.mk K Q.rep Q.rep_ne_zero :=
+      (mk_eq_mk_iff' K _ _ P.rep_ne_zero Q.rep_ne_zero).mpr ⟨a, ha⟩
     rwa [P.mk_rep, Q.mk_rep] at hmk
   have hle : Submodule.span K (Set.range ![P.rep, Q.rep]) ≤ V := by
     refine Submodule.span_le.mpr (Set.range_subset_iff.mpr fun i ↦ ?_)
@@ -241,8 +241,8 @@ theorem finite_setOf_approxProd_le_card_two (hcard : Fintype.card ι = 2)
   obtain ⟨T, hTproper, hTmem⟩ := exists_finset_submodule_of_approxProd_le_card_two_of_extension
     hcard Sinf Sfin w hwInf hwFin L hLInf hLFin hε
   refine (Projectivization.finite_setOf_exists_rep_mem hcard T hTproper).subset fun P hP ↦ ?_
-  refine hTmem P.rep P.rep_nonzero ?_
-  rwa [← Projectivization.mulHeight_mk P.rep_nonzero, P.mk_rep]
+  refine hTmem P.rep P.rep_ne_zero ?_
+  rwa [← Projectivization.mulHeight_mk P.rep_ne_zero, P.mk_rep]
 
 /-- **Roth's theorem from the Subspace Theorem of Layer 6.** Layer 3.4 proved the converse
 implication `NumberField.finite_setOf_prod_min_one_le_of_subspace` — that Roth's theorem of Layer

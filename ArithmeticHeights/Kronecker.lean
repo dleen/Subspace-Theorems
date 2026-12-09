@@ -210,7 +210,7 @@ theorem absMulHeight_eq_one_iff (P : Projectivization K (ι → K)) :
     exact (NumberField.absMulHeight₁_eq_one_iff (hint _)).mp
       (le_antisymm hle (NumberField.one_le_absMulHeight₁ _))
   · intro h
-    obtain ⟨i₀, hi₀⟩ := Function.ne_iff.mp P.rep_nonzero
+    obtain ⟨i₀, hi₀⟩ := Function.ne_iff.mp P.rep_ne_zero
     obtain ⟨v, hv, -, hratio, hmk⟩ := exists_rep_apply_eq_one_of_ne_zero P hi₀
     rw [← hmk, absMulHeight_mk]
     exact NumberField.absMulHeight_eq_one_of_forall_eq_zero_or_pow_eq_one (fun _ ↦ hint _)

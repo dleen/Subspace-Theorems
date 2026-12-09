@@ -248,7 +248,7 @@ theorem exists_finset_submodule_of_generalProd_le [Nontrivial ι] [Finite κ]
       intro h
       have h1 : finrank K Q.submodule = 1 := by
         rw [Projectivization.submodule_eq]
-        exact finrank_span_singleton Q.rep_nonzero
+        exact finrank_span_singleton Q.rep_ne_zero
       rw [h] at h1
       have htop : finrank K (⊤ : Submodule K (ι → K)) = Fintype.card ι := by simp [finrank_top]
       have h2 : 2 ≤ Fintype.card ι := Fintype.one_lt_card
